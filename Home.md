@@ -1,7 +1,7 @@
 Welcome to the RBL_RBL3 wiki!
 
 ## Getting Started 
-You'll need to prepare your local filesystem by cloning the github repository for iCLIP and loading Snakemake.
+You'll need to prepare your local filesystem by cloning the github repository for iCLIP and loading Snakemake. A tutorial is available for local users.
 1. Clone the github repository to your local filesystem.
 ```
 # Clone Repository from Github
@@ -36,32 +36,28 @@ There is config requirements for this pipeline, that must be found in the /path/
    - **annotation_fa**: path to annotation fa file; default /data/CCBR/projects/rbl3/dependencies/hg38_cleanheader.fa
 
 There are two manifest requirements for this pipeline, with paths identified in the snakemake_config.yaml file (#2) above. These files are:
-1. samples_manifest.tsv
-   - **multiplex**: the multiplexID associated with the fasta file, and will not be unique. These names must match the multiplex column of the multiplex_manifest.tsv file. example: 'SIM_iCLIP_S1'
-   - **sample**: the final sample name; this column must be unique. example: 'Ro_Clip'
-   - **barcode**: the barcode to identify multiplexed sample; this must be unique per each multiplex sample name but can repeat between multiplexid's. example: 'NNNTGGCNN'
-   - **adaptor**: the adaptor sequence, to be removed from sample; this may or may not be unique. example: 'AGATCGGAAGAGCGGTTCAG'
-   - **group**: groupings for samples, may or may not be unique values. example: 'CNTRL'
+1. samples_manifest.tsv - this manifest will include metadata information for each sample, and map input files to their sample ids
+   - **filename**: the fastq file name without an extension. example: 'barcode01' for a sample with the input barcode01.fastq
+   - **sampleid**: the final sample name; this column must be unique. example: 'wt'
+   - **groupid**: the groupid for samples, which may or may not be unique values. NOTE: underscores cannot be used. example: 'ko.drosha'
+   - **batchid**: the batchid for each sample. example: 'b1'
    ```
-   An example sample.tsv file:
+   An example sample.tsv file (note tabs separate each column):
 
-   multiplex       sample           group       barcode     adaptor
-   SIM_iCLIP_S1    Ro_Clip          CLIP        NNNTGGCNN   AGATCGGAAGAGCGGTTCAG
-   SIM_iCLIP_S1    Control_Clip     CNTRL       NNNCGGANN   AGATCGGAAGAGCGGTTCAG
-   SIM_iCLIP_S2    Ro_Clip2         CLIP        NNNTGGCNN   AGATCGGAAGAGCGGTTCAG
-   SIM_iCLIP_S2    Control_Clip2    CNTRL       NNNCGGANN   AGATCGGAAGAGCGGTTCAG
+   filename	sampleid	groupid		batchid
+   barcode01	wt	        wt	        b1
+   barcode02	ko.drosha	ko.drosha	b1
+   barcode03	ko.dicer	ko.dicer	b1
    ```
 
-2. deg_manifest.tsv - this manifest will include information to map fastq files to their multiple sample ID 
-   - **file_name**: the full file name of the multiplexed sample, which must be unique; example: 'SIM_iCLIP_S1.fastq'
-   - **multiplex**: the multiplexID associated the fastq file, which must be unique. These names must match the multiplex column of the sample_manifest.tsv file. example: 'SIM_iCLIP_S1'
-
+2. deg_manifest.tsv - this manifest will include information on which samples to compare
+   - **group1 / group2**: each column must be a groupid found in the samples_manifest.tsv. Comparisons are only done between two groups of samples.
    ```
-   An example multplex_manifest.tsv file:
+   An example deg_manifest.tsv file (note tabs separate each column):
 
-   file_name                 multiplex
-   SIM_iCLIP_S1.fastq        SIM_iCLIP_S1
-   SIM_iCLIP_S2.fastq        SIM_iCLIP_S2
+   group1	group2
+   wt		ko.dicer
+   wt		ko.drosha
    ```
 
 ## Running Pipeline
@@ -87,29 +83,40 @@ sh run_snakemake.sh unlock
 
 ## Expected Outputs
 The following directories are created under the output_directory:
-   - log: slurm output files, copies of config and manifest files
-   - qc: MultiQC report, QC Troubleshooting report for all samples
-   - 01_remove_adaptor: zipped, fastq files with adaptors removed
-   - 02_unzip: unzipped fastq files, with adaptors removed
-   - 03_split: unzipped fastq files, split into smaller files to increase processing speed
-   - if splice_aware:
-     > - 04_sam_splice: intermediate split sam files, aligned to reference
-     > - 04_sam_genomic: converted transcriptome coordinates to genomic coordinates sam files, zipped
-   - 04_sam: split sam files, aligned to reference
-   - 05_reads: header, unique and multi-mapped text files
-   - 06_bam_unique: unsorted, sorted, and indexed bam files generated from unique split sam files
-   - 06_bam_mm: unsorted, sorted, and indexed bam files generated from multi-mapped split sam files
-   - 07_bam_merged_splits: merged sorted, indexed splits of unique and multi-mapped bam files
-   - 08_bam_merged: merged sorted, indexed unique and multi-mapped bam files
-   - 09_dedup_bam: sorted and indexed deduplicated merged bam file; logs and headers
-   - 10_dedup_split: unsorted and indexed split deduplicated into unique files
-   - 11_bed: unique bed files
-   - 12_SAF: unique peak SAF annotation files  
-   - 13_counts: feature counts for all and unique reads 
-   - multiplexid
-  >  - 00_qc_pre: fastqc reports for each sample (summarized in /qc/multiqc_report.html)
-  >  - 00_qc_post: barcode statistics for each sample (summarized in /qc/qc_report.html)
-  >  - 01_renamed: demultiplexed files, renamed to match sampleid
+ - log: log files for slurm jobs, config files used in each run
+ - 01_fastq: fastq files used in run, zipped
+ - 01_fastq_trimmed: fastq files after trimming
+ - 02_sam: aligned sam files
+ - if cleanup_transcripts: 
+   - 02_sam_corrected: sam files after transcript cleanup
+ - 03_bam: bam files, sorted and indexed
+ - 04_qc:
+   - fastqc: individual outputs of fastq
+   - samtools: individual outputs of samstats
+   - multiqc_report.html: compiled multiqc report for all samples
+   - qc_report.html: alignment statistics; if masked_ref="Y" this will provided comparison unmasked and masked alignment 
+ - 05_talon:
+   - talon_config.csv
+   - {build_id}.db
+   - sam_labeled
+   - annotate
+   - counts: includes the talon_summary.tsv, talon_abundance.tsv, whitelist.txt and talon_abundance_filtered.tsv
+   - gtf
+ - 06_flair
+   - merged.fastq.gz
+   - flair_config.csv
+   - isoforms: fa files of merged isoforms
+   - fastq: individual fastq files after flair processing
+   - counts: flair_counts_matrix.tsv
+ - 07_report:
+   
+
+
+        
+        # # expand(join(out_dir,'09_flair','diff_iso_{group_id}.txt'),group_id=deg_list),
+
+        # #report
+        # join(out_dir,'07_report','summary_report.html'),
   
 
 ## Troubleshooting
