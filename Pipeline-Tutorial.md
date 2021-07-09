@@ -45,8 +45,8 @@ module load snakemake/5.24.1
 There are three required inputs for each run: 1) snakemake_config.yaml 2) samples.tsv manifest 2) deg_manifest.tsv. Files are already configured for testing as follows:
 - Test1 - Three samples, no cleanup, no masking
    - This dataset will run three samples without cleaning up the sample (clean_transcripts="N") or masking the reference (masked_reference="N").
-- Test2 - Small dataset, cleanup, no masking
-   - This dataset will run three samples with cleaning up the sample (clean_transcripts="Y") but does not mask the reference (masked_reference="Y").
+- Test2 - Small dataset, no cleanup, masking
+   - This dataset will run three samples with cleaning up the sample (clean_transcripts="N") but does not mask the reference (masked_reference="Y").
 - Test3 - Small dataset, cleanup, masking
    - This dataset will run three samples with cleaning up the sample (clean_transcripts="Y") and masking the reference (masked_reference="Y").
 
