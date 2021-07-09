@@ -26,12 +26,13 @@ You'll need to either pull the Git version from GitHub (1A) or copy a tagged ver
 1A. Clone the github repository to your local filesystem.
 ```
 # Clone Repository from Github
+cd /path/to/store/pipeline
 git clone https://github.com/RBL-NCI/RBL_RBL3.git
 ```
 1B. Copy tagged version to your local directory
 ```
 # Copy to your local dir
-cp -r /data/RBL_NCI/Pipelines/TALON_FLAIR/v0.1 /path/to/dir/
+cp -r /data/RBL_NCI/Pipelines/TALON_FLAIR/v0.1 cd /path/to/store/pipeline
 ```
 ### Load Snakemake
 Load Snakemake to your environment.
@@ -66,7 +67,7 @@ cp /data/CCBR_Pipeliner/Talon_Flair/testing/snakemake_configs/snakemake_config_3
 ```
 
 ### Edit the snakemake config
-Open and edit the config/snakemake_config.yaml file and edit the following parameters:
+Open and edit the cd /path/to/store/pipeline/RBL_RBL3/config/snakemake_config.yaml file and edit the following parameters:
 - #path to rbl3 directory
   - source_dir: "/path/to/RBL_RBL3/"
 
