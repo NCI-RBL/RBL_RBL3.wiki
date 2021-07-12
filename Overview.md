@@ -10,7 +10,7 @@ git clone https://github.com/RBL-NCI/RBL_RBL3.git
 # Change your working directory to the RBL3 repo
 cd RBL_RBL3/
 ```
-2. Load Snakemake to your environment.
+2. Please make sure that snakemake>=5.19 is in your $PATH. If you are in Biowulf, please load the following environment module:
 ```bash
 # Recommend running snakemake>=5.19
 module load snakemake
@@ -114,8 +114,6 @@ The following directories are created under the output_directory:
    - summary report of TALON (with and without filtering) and FLAIR outputs and annotations
  - 08_deg: 
    - DEG summaries for comparisons given
-
-  
 
 ## Troubleshooting
 * Check your email for an email regarding pipeline failure
