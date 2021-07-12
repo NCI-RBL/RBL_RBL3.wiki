@@ -32,13 +32,13 @@ git clone https://github.com/RBL-NCI/RBL_RBL3.git
 1B. Copy tagged version to your local directory
 ```
 # Copy to your local dir
-cp -r /data/RBL_NCI/Pipelines/TALON_FLAIR/v0.1 cd /path/to/store/pipeline
+cp -r /data/RBL_NCI/Pipelines/TALON_FLAIR/v0.1 /path/to/store/pipeline
 ```
 ### Load Snakemake
 Load Snakemake to your environment.
 ```bash
 # Recommend running snakemake>=5.19
-module load snakemake/5.24.1
+module load snakemake
 ```
 
 ## Prepare the required inputs
@@ -54,7 +54,7 @@ There are three required inputs for each run: 1) snakemake_config.yaml 2) sample
 Determine which test you are to run, and execute the appropriate command. Note that the only file that must be copied is the snakemake_config file. The sample manifest and deg manifest will be automatically added to your workflow.
 ```
 # Change your working directory to the RBL3 repo downloaded or copied in step1A/B
-cd RBL_RBL3/
+cd /path/to/store/pipeline/RBL_RBL3/
 
 #if running Test1
 cp /data/CCBR_Pipeliner/Talon_Flair/testing/snakemake_configs/snakemake_config_1.yaml config/snakemake_config.yaml
