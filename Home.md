@@ -1,7 +1,7 @@
 Welcome to the RBL_RBL3 wiki!
 
 ## Getting Started 
-You'll need to prepare your local filesystem by cloning the github repository for iCLIP and loading Snakemake. A tutorial is available for local users.
+You'll need to prepare your local filesystem by cloning the github repository for iCLIP and loading Snakemake. A [tutorial](https://github.com/RBL-NCI/RBL_RBL3/wiki/Pipeline-Tutorial) is available for local users.
 1. Clone the github repository to your local filesystem.
 ```
 # Clone Repository from Github
@@ -13,7 +13,7 @@ cd RBL_RBL3/
 2. Load Snakemake to your environment.
 ```bash
 # Recommend running snakemake>=5.19
-module load snakemake/5.24.1
+module load snakemake
 ```
 ## Preparing Configs and Manifests
 There is config requirements for this pipeline, that must be found in the /path/to/RBL3/config directory. These files are:
@@ -23,6 +23,8 @@ There is config requirements for this pipeline, that must be found in the /path/
    - **sample_manifest**: path to multiplex manifest (see specific details below; example:'/path/to/sample_manifest.tsv'
    - **deg_manifest**: path to DEG manifest (see specific details below; example: '/path/to/DEG_manifest.tsv'
    - **fastq_dir**: path to gzipped multiplexed fastq files; example: '/path/to/raw/fastq/files'
+   - **masked_reference**: "Y" #if a masked reference file (identified below) should be used indicate "Y"
+   - **clean_transcripts**: "Y" #if Y Transcriptclean will be run - read feature info in documentation
    - **annotation_id**: annotation ID used with project; example 'SIRV_annot'
    - **build_id**: annotation build id; example 'hg38'
    - **platform_id**: platform used for sequencing; example 'Illumina'
@@ -109,14 +111,10 @@ The following directories are created under the output_directory:
    - fastq: individual fastq files after flair processing
    - counts: flair_counts_matrix.tsv
  - 07_report:
-   
+   - summary report of TALON (with and without filtering) and FLAIR outputs and annotations
+ - 08_deg: 
+   - DEG summaries for comparisons given
 
-
-        
-        # # expand(join(out_dir,'09_flair','diff_iso_{group_id}.txt'),group_id=deg_list),
-
-        # #report
-        # join(out_dir,'07_report','summary_report.html'),
   
 
 ## Troubleshooting
