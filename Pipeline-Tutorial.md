@@ -3,6 +3,7 @@ There are two locations where important directories/files are located:
 1. /data/RBL_NCI/Pipelines/Talon_Flair/
    - Includes the directory for current pipeline versions
      > v0.1
+
      > v1.0
 2. /data/CCBR_Pipeliner/Talon_Flair/testing
    - Includes the following files: 
