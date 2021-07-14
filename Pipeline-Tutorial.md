@@ -3,6 +3,7 @@ There are two locations where important directories/files are located:
 1. /data/RBL_NCI/Pipelines/Talon_Flair/
    - Includes the directory for current pipeline versions
      > v0.1
+     > v1.0
 2. /data/CCBR_Pipeliner/Talon_Flair/testing
    - Includes the following files: 
      > ├── fastq_files
@@ -32,7 +33,7 @@ git clone https://github.com/RBL-NCI/RBL_RBL3.git
 1B. Copy tagged version to your local directory
 ```
 # Copy to your local dir
-cp -r /data/RBL_NCI/Pipelines/TALON_FLAIR/v0.1 /path/to/store/pipeline
+cp -r /data/RBL_NCI/Pipelines/TALON_FLAIR/v1.0 /path/to/store/pipeline
 ```
 ### Load Snakemake
 Load Snakemake to your environment.
