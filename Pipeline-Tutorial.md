@@ -82,17 +82,17 @@ Open and edit the cd /path/to/store/pipeline/RBL_RBL3/config/snakemake_config.ya
 sh run_pipeline.sh dry
 ```
 
-2. Execute pipeline on the cluster
+2. Execute pipeline:
+A) on the cluster
 ```
 sh run_pipeline.sh cluster
 ```
-
-3. Execute pipeline locally
+B) locally
 ```
 sh run_pipeline.sh local
 ```
 
-4. Unlock directory (after failed partial run)
+3. Unlock directory (after failed partial run)
 ```
 sh run_pipeline.sh unlock
 ```
