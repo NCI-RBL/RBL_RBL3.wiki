@@ -34,7 +34,7 @@ git clone https://github.com/RBL-NCI/RBL_RBL3.git
 1B. Copy tagged version to your local directory
 ```
 # Copy to your local dir
-cp -r /data/RBL_NCI/Pipelines/TALON_FLAIR/v1.0 /path/to/store/pipeline
+cp -r /data/RBL_NCI/Pipelines/Talon_Flair/v1.0 /path/to/store/pipeline
 ```
 ### Load Snakemake
 Load Snakemake to your environment.
