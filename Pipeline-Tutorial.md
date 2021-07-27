@@ -22,25 +22,33 @@ There are two locations where important directories/files are located:
      > │   └── snakemake_config_3.yaml
 
 ## Preparation
-You'll need to either pull the Git version from GitHub (1A) or copy a tagged version to your local directory (1B). Then you'll need to load snakemake to run the pipeline.
+You'll use a tagged version of the pipeline stored on RBL_NCI to run this tutorial, and will load Snakemake to run the pipeline.
 
 ### Get the pipeline
-1A. Clone the github repository to your local filesystem.
+1. Use the tagged version on RBL_NCI
 ```
-# Clone Repository from Github
-cd /path/to/store/pipeline
-git clone https://github.com/RBL-NCI/RBL_RBL3.git
+cd /data/RBL_NCI/Pipelines/Talon_Flair/v1.0/RBL_RBL3
 ```
-1B. Copy tagged version to your local directory
-```
-# Copy to your local dir
-cp -r /data/RBL_NCI/Pipelines/Talon_Flair/v1.0 /path/to/store/pipeline
-```
+
 ### Load Snakemake
 Load Snakemake to your environment.
 ```bash
 # Recommend running snakemake>=5.19
 module load snakemake
+```
+
+## Initialize the pipeline and output directory
+This step will create an output directory and move required config files to directory for editing. The pipeline takes two parameters:
+```
+Usage: run_pipeline.sh -p pipeline
+	-p options: initialize, cluster, local, dry-run, unlock, report
+Usage:  -o output_dir
+	-o path to output directory
+```
+
+You must first initialize your directory:
+```
+sh run_pipeline.sh -p initialize -o /path/to/output/
 ```
 
 ## Prepare the required inputs
@@ -55,44 +63,38 @@ There are three required inputs for each run: 1) snakemake_config.yaml 2) sample
 ### Copy the snakemake config
 Determine which test you are to run, and execute the appropriate command. Note that the only file that must be copied is the snakemake_config file. The sample manifest and deg manifest will be automatically added to your workflow.
 ```
-# Change your working directory to the RBL3 repo downloaded or copied in step1A/B
-cd /path/to/store/pipeline/v1.0/RBL_RBL3/
-
 #if running Test1
-cp /data/RBL_NCI/Pipelines/Talon_Flair/testing/snakemake_configs/snakemake_config_1.yaml config/snakemake_config.yaml
+cp /data/RBL_NCI/Pipelines/Talon_Flair/testing/snakemake_configs/snakemake_config_1.yaml /path/to/output/dir/snakemake_config.yaml
 
 #if running Test2
-cp /data/RBL_NCI/Pipelines/Talon_Flair/testing/snakemake_configs/snakemake_config_2.yaml config/snakemake_config.yaml
+cp /data/RBL_NCI/Pipelines/Talon_Flair/testing/snakemake_configs/snakemake_config_2.yaml /path/to/output/dir/snakemake_config.yaml
 
 #if running Test3
-cp /data/RBL_NCI/Pipelines/Talon_Flair/testing/snakemake_configs/snakemake_config_3.yaml config/snakemake_config.yaml
+cp /data/RBL_NCI/Pipelines/Talon_Flair/testing/snakemake_configs/snakemake_config_3.yaml /path/to/output/dir/snakemake_config.yaml
 ```
 
 ### Edit the snakemake config
-Open and edit the cd /path/to/store/pipeline/RBL_RBL3/config/snakemake_config.yaml file and edit the following parameters:
-- #path to rbl3 directory
-  - source_dir: "/path/to/RBL_RBL3/"
-
+Open and edit the snakemake_config.yaml file stored in your /path/to/output/dir/ and edit the following parameter:
 - #path to output directory
   - output_dir: "/path/to/output/dir/"
 
 ## Run the Pipeline
 1. Dry-Run
 ```
-sh run_pipeline.sh dry
+sh run_pipeline.sh -p dry -o /path/to/output/dir/
 ```
 
 2. Execute pipeline:
 A) on the cluster
 ```
-sh run_pipeline.sh cluster
+sh run_pipeline.sh -p cluster -o /path/to/output/dir/
 ```
 B) locally
 ```
-sh run_pipeline.sh local
+sh run_pipeline.sh -p local -o /path/to/output/dir/
 ```
 
 3. Unlock directory (after failed partial run)
 ```
-sh run_pipeline.sh unlock
+sh run_pipeline.sh -p unlock -o  -o /path/to/output/dir/
 ```
