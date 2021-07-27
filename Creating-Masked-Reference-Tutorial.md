@@ -15,10 +15,13 @@ Usage: create_masked_refs.sh -g genelist
 
 The gene_list file should be a text file, with each gene listed on a separate row. Examples are listed below
 * One gene *
+
 DGCR8
 
 * Two genes *
+
 DGCR8
+
 IGF2
 
 # Run the script
