@@ -25,7 +25,7 @@ IGF2
 Move to the tagged, stored, pipeline, provide the gene_list.txt and review the output results.
 ```
 #Move to the directory
-cd /data/RBL_NCI/Pipelines/Talon_Flair/v1.0/build/create_masked_refs/
+cd /data/RBL_NCI/Pipelines/Talon_Flair/v1.0/RBL_RBL3/build/create_masked_refs/
 
 #Start the pipeline
 sh create_masked_refs.sh -g /path/to/gene/list/genelist.txt
