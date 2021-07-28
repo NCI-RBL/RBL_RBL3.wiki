@@ -2,9 +2,7 @@
 There are two locations where important directories/files are located: 
 1. /data/RBL_NCI/Pipelines/Talon_Flair/
    - Includes the directory for current pipeline versions
-     > v0.1
 
-     > v1.0
 2. /data/CCBR_Pipeliner/Talon_Flair/testing
    - Includes the following files: 
      > ├── fastq_files
@@ -27,7 +25,11 @@ You'll use a tagged version of the pipeline stored on RBL_NCI to run this tutori
 ### Get the pipeline
 1. Use the tagged version on RBL_NCI
 ```
-cd /data/RBL_NCI/Pipelines/Talon_Flair/v1.0/RBL_RBL3
+#review available versions, select the version you want to run
+ls /data/RBL_NCI/Pipelines/Talon_Flair/v*
+
+#Move to the directory
+cd /data/RBL_NCI/Pipelines/Talon_Flair/[version selected]/RBL_RBL3/build/create_masked_refs/
 ```
 
 ### Load Snakemake
