@@ -1,35 +1,28 @@
 # Overview
-All script data is stored on RBL_NCI: /data/RBL_NCI/Pipelines/Talon_Flair/
-   - Includes the directory for current pipeline versions
-     > v0.1
-
-     > v1.0
+All script data is stored on RBL_NCI (/data/RBL_NCI/Pipelines/Talon_Flair/), which includes the directory for current pipeline versions
 
 # Prepare the required inputs
 The pipeline requires a single input, a gene_list.txt file: 
 ```
-
 Usage: create_masked_refs.sh -g genelist
 	-g Text file location of single gene or multiple genes separated by rows
 ```
 
-The gene_list file should be a text file, with each gene listed on a separate row. Examples are listed below
-* One gene *
+The gene_list file should be a text file, with each gene name (as determined by gencode v30) listed on a separate row. An example file is located at /data/RBL_NCI/Pipelines/Talon_Flair/testing/example_gene_input.txt.
 
-DGCR8
+# Access the directory
+Determine which version is the latest, and move into this directory:
+```
+#review available versions, select the version you want to run
+ls /data/RBL_NCI/Pipelines/Talon_Flair/v*
 
-* Two genes *
-
-DGCR8
-
-IGF2
+#Move to the directory
+cd /data/RBL_NCI/Pipelines/Talon_Flair/[version selected]/RBL_RBL3/build/create_masked_refs/
+```
 
 # Run the script
 Move to the tagged, stored, pipeline, provide the gene_list.txt and review the output results.
 ```
-#Move to the directory
-cd /data/RBL_NCI/Pipelines/Talon_Flair/v1.0/RBL_RBL3/build/create_masked_refs/
-
 #Start the pipeline
 sh create_masked_refs.sh -g /path/to/gene/list/genelist.txt
 
